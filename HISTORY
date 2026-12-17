@@ -1,6 +1,12 @@
 VDR Plugin 'vtsatip' Revision History
 -------------------------------------
 
+2026-12-17: Version 0.7.14
+- VDR waits for the first search for SAT>IP servers (up to 5 s) before it tunes
+  the initial channel. Before, the channel failed with "Channel not available"
+  at every start with UPnP discovery, because the server was found a moment
+  after VDR had tried it, and VDR does not try again.
+
 2026-10-31: Version 0.7.13
 - The workaround of 0.7.12 is removed again. VDR 2.8.4 does not rebuild the OSD
   any more when a sub menu of a plugin's setup page answers OK; the pages answer
