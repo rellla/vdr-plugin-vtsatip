@@ -82,6 +82,8 @@ private:
   cVtSecHandler *secHandlerM;
   cVtTuner *tunerM;
   cTimeMs createdM;
+  std::atomic<bool> readyM;      // once ready, always ready
+  enum { eStartupWaitMs = 5000 };
   unsigned long overflowsM;
   // CI extension
   cVtPatParser patM;

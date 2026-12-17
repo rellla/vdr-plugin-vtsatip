@@ -58,6 +58,14 @@ inline bool VtSatipIdleExpired(uint64_t nowMsP, uint64_t lastActiveMsP, int time
   return timeoutSecP > 0 && nowMsP >= lastActiveMsP && nowMsP - lastActiveMsP >= (uint64_t)timeoutSecP * 1000;
 }
 
+// VDR tunes the initial channel as soon as all devices are ready and does not try again. The
+// devices are ready when there is no discovery, a server is known, or the first search had its
+// time (the server answers up to 2 s after the query, plus the fetch of its description).
+inline bool VtSatipStartReady(bool discoveryP, int serversP, uint64_t sinceStartMsP, int waitMsP)
+{
+  return !discoveryP || serversP > 0 || sinceStartMsP >= (uint64_t)waitMsP;
+}
+
 // Should the SAT>IP devices take part in VDR's EPG scan? Every scan step holds a frontend of the
 // server and tunes it to another transponder, which is pointless if the local cards can do it.
 // setting: 1 = yes, 0 = no, -1 = automatic: only if there is a kind of reception (sat, terrestrial,

@@ -36,6 +36,7 @@ cVtSatipDevice::cVtSatipDevice(unsigned int indexP)
   secHandlerM(NULL),
   tunerM(NULL),
   createdM(0),
+  readyM(false),
   overflowsM(0),
   patWantedM(false),
   tunedSourceM(0),
@@ -239,7 +240,10 @@ static bool SystemEnabled(int mediumP);
 
 bool cVtSatipDevice::Ready(void)
 {
-  return true;
+  // Without it VDR tunes before the first search has found the server: "Channel not available".
+  if (!readyM && VtSatipStartReady(VtSatipConfig.UseDiscovery(), cVtServers::Get()->Count(), createdM.Elapsed(), eStartupWaitMs))
+     readyM = true;
+  return readyM;
 }
 
 cString cVtSatipDevice::DeviceType(void) const
